@@ -54,3 +54,11 @@ The Accounts page now presents three account types:
 - **Offline:** local player profiles can be created and selected on-device. Offline profiles do not prove Minecraft ownership and can only join servers configured to allow offline-mode authentication.
 
 Saved offline profile names are stored in the app's private preferences. No Microsoft or Ely.by passwords are collected by this scaffold.
+
+## Authentication implementation status
+
+- Ely.by: an HTTPS authentication client has been added. It sends credentials only to `authserver.ely.by`, does not save the password, and encrypts the returned access token with Android Keystore. The app UI and Minecraft session integration still need to be connected and tested.
+- Microsoft: not implemented. A registered public OAuth client ID is required, followed by Microsoft/Xbox Live/Minecraft Services token exchange and entitlement verification. No client secret should be embedded in the APK.
+- Offline profiles: local names only; not a substitute for a licensed Microsoft account or an authenticated Ely.by session.
+
+Ely.by API reference: https://docs.ely.by/en/minecraft-auth.html
