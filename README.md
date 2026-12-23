@@ -45,3 +45,12 @@ The JDK used to build the Android app is Java 17. The Java 17/21/25 choices in t
 - Android
 - ARM64 (64-bit)
 - Package: `com.rwlauncher`
+
+## Account options
+
+The Accounts page now presents three account types:
+- **Microsoft:** sign-in UI is present, but Microsoft OAuth, Xbox/Minecraft token exchange and game ownership checks are not implemented yet.
+- **Ely.by:** sign-in UI is present, but Ely.by authentication and game session integration are not implemented yet. See the [official Ely.by Minecraft authentication documentation](https://docs.ely.by/en/minecraft-auth.html).
+- **Offline:** local player profiles can be created and selected on-device. Offline profiles do not prove Minecraft ownership and can only join servers configured to allow offline-mode authentication.
+
+Saved offline profile names are stored in the app's private preferences. No Microsoft or Ely.by passwords are collected by this scaffold.
