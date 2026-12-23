@@ -1,64 +1,37 @@
 # RW Launcher
 
-An Android launcher project targeting ARM64 devices, with APK builds handled by GitHub Actions.
+RW Launcher is an Android Minecraft Java launcher project targeting ARM64 devices.
 
-## Current build
+## Current integration work
 
-The repository now contains the first Android app scaffold:
-- Android application shell and launcher screen
-- Alpha/Beta channel selector
-- Minecraft version selector placeholder
-- Java 17, 21 and 25 runtime selector placeholder
-- GitHub Actions workflow for building and uploading a debug APK
+- The engine/MojoLauncher Git submodule pins the upstream MojoLauncher source at commit 39baabb80d1c57ef0a45caec62a09c1292e0da16 on its v3_openjdk branch.
+- MojoLauncher is based on PojavLauncher and provides the Android Minecraft Java launch engine, graphics/native components, and mod-loader support.
+- The upstream project is licensed under LGPL-3.0. Its license and notices remain with the upstream source; modifications and redistribution must comply with that license.
+- GitHub Actions workflow **Build MojoLauncher engine APK** builds an upstream engine debug APK as an integration check and uploads it as an artifact.
 
-**This first APK is not yet able to launch Minecraft.** The Play button is deliberately disabled until the actual game engine, runtime and launch pipeline are integrated.
+**Important:** This is the first engine-source integration step, not a finished RW-branded launcher. The validation APK currently uses upstream MojoLauncher branding. The RW UI, account/session hand-off, and engine integration still need to be merged and tested. No playable RW Launcher APK is claimed yet.
 
-## Roadmap to playable Minecraft
+## RW Launcher requirements
 
-RW Launcher needs all of these pieces before it can launch Minecraft Java:
-1. Microsoft/Minecraft account authentication.
-2. Minecraft version manifest parsing and downloading of client jars, libraries and assets.
-3. Android-compatible ARM64 Java runtimes, with version compatibility checks.
-4. An Android graphics/window/input bridge and compatible LWJGL implementation.
-5. Game argument construction, process lifecycle, logs and crash reporting.
-6. A foreground session service so game-session state can survive launcher backgrounding.
+- Landscape-only interface with navigation on the left.
+- Offline and Ely.by account options for now. Microsoft sign-in is deferred until the user asks to add it back.
+- Alpha and Beta release channels.
+- ARM64 Android support.
+- Java 17, 21 and 25 runtimes only where the selected Minecraft version and engine support them; these are not all bundled by this source integration.
+- Discord Rich Presence: “Playing Minecraft through RW Launcher”, enabled only during a real game session and with an on/off setting. Android may stop background work; force-stop persistence cannot be guaranteed.
 
-The established PojavLauncher project is archived; its successor is Amethyst-Android. We will evaluate its current code and licenses rather than pretending a normal desktop Java runtime can run Minecraft directly on Android.
+## Build the engine validation APK
 
-## Discord Rich Presence
+1. Open the **Actions** tab in this repository.
+2. Select **Build MojoLauncher engine APK**.
+3. Run the workflow on branch engine/mojolauncher-base (or push a commit to that branch).
+4. Download the artifact named **RW-MojoLauncher-engine-validation** from the completed run.
 
-Planned activity text: **Playing Minecraft through RW Launcher**.
+This artifact is an upstream engine validation build, not yet the finished RW Launcher.
 
-Presence should start only when a Minecraft session is actually running, continue while the game is backgrounded where Android permits, and clear when the session ends or the user disables it. Android Rich Presence requires the Discord app to be installed and signed in, plus a registered Discord Application ID. See the [Discord Rich Presence documentation](https://discord.com/developers/docs/discord-social-sdk/development-guides/setting-rich-presence).
+## Source and licensing
 
-## Build APK
-
-1. Open the **Actions** tab.
-2. Select **Build RW Launcher APK**.
-3. Run the workflow with **Run workflow**, or push a commit to `main`.
-4. Open the completed workflow run and download the `RW-Launcher-debug-APK` artifact.
-
-The JDK used to build the Android app is Java 17. The Java 17/21/25 choices in the UI are planned game runtimes; they are not bundled or installed by this starter APK.
-
-## Target
-
-- Android
-- ARM64 (64-bit)
-- Package: `com.rwlauncher`
-
-## Account options
-
-The Accounts page now presents three account types:
-- **Microsoft:** sign-in UI is present, but Microsoft OAuth, Xbox/Minecraft token exchange and game ownership checks are not implemented yet.
-- **Ely.by:** sign-in UI is present, but Ely.by authentication and game session integration are not implemented yet. See the [official Ely.by Minecraft authentication documentation](https://docs.ely.by/en/minecraft-auth.html).
-- **Offline:** local player profiles can be created and selected on-device. Offline profiles do not prove Minecraft ownership and can only join servers configured to allow offline-mode authentication.
-
-Saved offline profile names are stored in the app's private preferences. No Microsoft or Ely.by passwords are collected by this scaffold.
-
-## Authentication implementation status
-
-- Ely.by: an HTTPS authentication client has been added. It sends credentials only to `authserver.ely.by`, does not save the password, and encrypts the returned access token with Android Keystore. The app UI and Minecraft session integration still need to be connected and tested.
-- Microsoft: not implemented. A registered public OAuth client ID is required, followed by Microsoft/Xbox Live/Minecraft Services token exchange and entitlement verification. No client secret should be embedded in the APK.
-- Offline profiles: local names only; not a substitute for a licensed Microsoft account or an authenticated Ely.by session.
-
-Ely.by API reference: https://docs.ely.by/en/minecraft-auth.html
+- Upstream source: https://github.com/MojoLauncher/MojoLauncher
+- Pinned upstream revision: 39baabb80d1c57ef0a45caec62a09c1292e0da16
+- MojoLauncher license: LGPL-3.0 (see engine/MojoLauncher/LICENSE).
+- MojoLauncher credits Authlib-Injector for Ely.by authentication. RW still needs its account/session UI connected to the engine.

@@ -1,0 +1,4 @@
+[submodule "engine/MojoLauncher"]
+	path = engine/MojoLauncher
+	url = https://github.com/MojoLauncher/MojoLauncher.git
+	branch = v3_openjdk
