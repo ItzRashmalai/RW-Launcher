@@ -145,19 +145,12 @@ class MainActivity : Activity() {
 
     private fun showAccounts() {
         addText("Choose how you sign in to Minecraft.", 15f, muted)
-        addSection("MICROSOFT ACCOUNT")
-        addText("For official Minecraft: Java Edition ownership and Microsoft-authenticated servers.", 13f, muted)
-        addActionButton("Sign in with Microsoft", false) {
-            Toast.makeText(this, "Microsoft authentication will be enabled with the game engine integration.", Toast.LENGTH_LONG).show()
-        }
-        addText("Not connected yet — Microsoft OAuth and Minecraft entitlement verification are not integrated.", 12f, muted)
-
         addSection("ELY.BY ACCOUNT")
         addText("For servers using Ely.by authentication. This is separate from Microsoft sign-in.", 13f, muted)
         addActionButton("Sign in with Ely.by", false) {
             Toast.makeText(this, "Ely.by authentication will be enabled with the game engine integration.", Toast.LENGTH_LONG).show()
         }
-        addText("Not connected yet — secure Ely.by authentication and session support are not integrated.", 12f, muted)
+        addText("Ely.by sign-in will be connected through MojoLauncher's Authlib-Injector support. Login is not yet active in this build.", 12f, muted)
 
         addSection("OFFLINE ACCOUNT")
         addText("Create a local player profile for offline-mode servers and single-player testing. It does not authenticate ownership or work on online-mode servers.", 13f, muted)
@@ -196,7 +189,7 @@ class MainActivity : Activity() {
                 }
             }
         }
-        addText("Account profiles are saved on this device. They cannot launch Minecraft until the game engine is connected.", 12f, muted)
+        addText("Microsoft login is intentionally deferred. Offline profiles are saved on this device. Game launching still requires the MojoLauncher engine integration.", 12f, muted)
     }
 
     private fun addActionButton(label: String, enabled: Boolean, action: () -> Unit) {
